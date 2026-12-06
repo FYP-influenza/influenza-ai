@@ -450,14 +450,16 @@ function CampaignMatchInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoRun, briefLoaded]);
 
-  // Which of the three progress steps the backend is on ("waiting in queue" / "loading models" -> 0, ...).
-  // The backend reports "scraping Instagram", then "embedding posts 12/50" while the AI reads each photo.
-  const stageIndex = /rank|done/i.test(job.stage) ? 2 : /scrap|embed|post/i.test(job.stage) ? 1 : 0;
+  // Which progress step the backend is on. Backend stages: "waiting in queue" / "loading models" -> 0,
+  // "scraping Instagram" (Apify + image downloads, under a minute) -> 1, "embedding posts 12/50" (the AI model reads each
+  // photo on the CPU server; the slow part) -> 2, "ranking influencers" / "done" -> 3.
+  const stageIndex = /rank|done/i.test(job.stage) ? 3 : /embed|post/i.test(job.stage) ? 2 : /scrap/i.test(job.stage) ? 1 : 0;
   const handle = normalizeHandle(form.brand_instagram);
   const postProgress = /(\d+)\s*\/\s*(\d+)/.exec(job.stage);
   const steps = [
     "Getting the AI ready",
-    `Reading @${handle || "your brand"}'s Instagram${postProgress ? ` (analysing posts ${postProgress[1]}/${postProgress[2]})` : ""}`,
+    `Reading @${handle || "your brand"}'s Instagram`,
+    `Analysing the posts with the AI${postProgress ? ` (${postProgress[1]}/${postProgress[2]})` : ""}`,
     "Ranking 33,546 creators",
   ];
   const shown = mode === "classifier" && classifierResults ? classifierResults : results;
@@ -593,6 +595,9 @@ function CampaignMatchInner() {
                 })}
               </ul>
               {/queue/i.test(job.stage) && <p className="text-xs mt-4">{job.stage}</p>}
+              {stageIndex === 2 && (
+                <p className="text-xs mt-4">The AI looks at every photo and caption. This is the slow step on our free server and can take several minutes; it only happens once a week for each Instagram account.</p>
+              )}
               {(job.status === "starting" || job.status === "running") && (
                 <button type="button" onClick={() => void job.cancel()} className="mt-6 text-sm font-semibold underline underline-offset-4 hover:text-foreground">
                   Cancel
