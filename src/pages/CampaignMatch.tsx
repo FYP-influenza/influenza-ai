@@ -94,7 +94,7 @@ const baselineWhy = (r: { niche?: string | null; reasons?: string[]; reason?: st
   const conf = /influencer (\d+)%/.exec(all)?.[1];
   const sim = /similarity(?: to your brand)?:? (-?[\d.]+)/.exec(all)?.[1];
   if (!conf && !sim) return r.reasons?.[0] ?? r.reason;
-  const simText = sim ? `content similarity ${Math.round(Number(sim) * 100)}%` : null;
+  const simText = sim ? `content similarity ${(Number(sim) * 100).toFixed(2)}%` : null;
   if (/Outside your category/i.test(all)) return ["Outside your category", simText].filter(Boolean).join(" · ");
   return [
     r.niche ? `Same category as your brand (${r.niche})` : "Same category as your brand",
