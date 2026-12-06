@@ -20,6 +20,9 @@ export const topShare = (percentile: number): string => {
 export const realPhoto = (url: string | null | undefined): string | null =>
   url && !/(^|\/\/)i\.pravatar\.cc\//i.test(url) ? url : null;
 
+/** Picture shown for creators who have not uploaded a photo (public/default-avatar.png). */
+export const DEFAULT_AVATAR = "/default-avatar.png";
+
 /** Gallery size the AI ranks against. */
 export const GALLERY_SIZE = 33546;
 

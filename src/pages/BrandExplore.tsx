@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Loader2, Search } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CATEGORIES, type CategoryKey } from "@/lib/categories";
-import { formatFollowers } from "@/lib/format";
+import { formatFollowers, DEFAULT_AVATAR } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { useInfluencers } from "@/hooks/useInfluencers";
 import { InfluencerProfileModal } from "@/components/dashboard/InfluencerProfileModal";
@@ -198,9 +198,7 @@ function BrandExploreInner() {
                     {inf.image ? (
                       <img src={inf.image} alt="" loading="lazy" className="w-11 h-11 rounded-full object-cover bg-muted shrink-0" />
                     ) : (
-                      <span className="w-11 h-11 rounded-full bg-muted shrink-0 flex items-center justify-center font-bold text-muted-foreground">
-                        {inf.username[0]?.toUpperCase()}
-                      </span>
+                      <img src={DEFAULT_AVATAR} alt="" loading="lazy" className="w-11 h-11 rounded-full object-cover bg-muted shrink-0" />
                     )}
                     <span className="min-w-0">
                       <b className="block font-semibold truncate group-hover:text-primary transition-colors">@{inf.username}</b>

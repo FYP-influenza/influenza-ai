@@ -3,7 +3,7 @@ import { Check, Loader2 } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { toast } from "@/components/ui/use-toast";
 import { supabase } from "@/lib/supabase";
-import { ranksOf, realPhoto } from "@/lib/format";
+import { ranksOf, realPhoto, DEFAULT_AVATAR } from "@/lib/format";
 import { useUserIds } from "@/hooks/useUserIds";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { BrandSidebar } from "@/components/brand/BrandSidebar";
@@ -669,11 +669,9 @@ function CampaignMatchInner() {
                     <article key={r.id} className="bg-white rounded-[18px] px-4 sm:px-5 py-4 grid grid-cols-[44px_minmax(0,1fr)] sm:grid-cols-[52px_minmax(0,1fr)_auto] gap-3 sm:gap-4 items-center">
                       {r.avatar_url ? (
                         <img src={r.avatar_url} alt="" className="w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-full object-cover bg-muted"
-                          onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} />
+                          onError={(e) => { e.currentTarget.src = DEFAULT_AVATAR; }} />
                       ) : (
-                        <span className="w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-full bg-muted flex items-center justify-center font-bold text-muted-foreground">
-                          {r.name?.[0]?.toUpperCase() ?? "?"}
-                        </span>
+                        <img src={DEFAULT_AVATAR} alt="" className="w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-full object-cover bg-muted" />
                       )}
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">

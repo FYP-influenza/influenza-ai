@@ -5,7 +5,7 @@ import { Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/lib/supabase";
-import { formatFollowers, realPhoto } from "@/lib/format";
+import { formatFollowers, realPhoto, DEFAULT_AVATAR } from "@/lib/format";
 import { useUserIds } from "@/hooks/useUserIds";
 import { CATEGORIES } from "@/lib/categories";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -111,9 +111,7 @@ function InfluencerProfileInner({ startEditing = false }: { startEditing?: boole
                 {realPhoto(me.avatar_url) && !broken ? (
                   <img src={realPhoto(me.avatar_url)!} alt="" onError={() => setBroken(true)} className="w-[120px] h-[120px] lg:w-[200px] lg:h-[200px] rounded-full object-cover bg-muted" />
                 ) : (
-                  <span className="w-[120px] h-[120px] lg:w-[200px] lg:h-[200px] rounded-full bg-muted flex items-center justify-center font-serif text-5xl text-muted-foreground">
-                    {handle[0]?.toUpperCase() ?? "?"}
-                  </span>
+                  <img src={DEFAULT_AVATAR} alt="" className="w-[120px] h-[120px] lg:w-[200px] lg:h-[200px] rounded-full object-cover bg-muted" />
                 )}
                 <div className="min-w-0">
                   <p className="text-xs font-bold tracking-[0.06em] uppercase text-primary">
@@ -308,9 +306,7 @@ function EditPanel({ row, authId, onClose, onSaved }: { row: Row | null; authId:
             {realPhoto(form.avatar_url) ? (
               <img src={realPhoto(form.avatar_url)!} alt="" className="w-14 h-14 rounded-full object-cover bg-muted" />
             ) : (
-              <span className="w-14 h-14 rounded-full bg-muted flex items-center justify-center font-bold text-muted-foreground">
-                {(form.instagram_handle || form.name).replace("@", "")[0]?.toUpperCase() ?? "?"}
-              </span>
+              <img src={DEFAULT_AVATAR} alt="" className="w-14 h-14 rounded-full object-cover bg-muted" />
             )}
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])} />
             <button type="button" disabled={uploading} onClick={() => fileRef.current?.click()}

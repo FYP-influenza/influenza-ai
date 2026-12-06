@@ -1,3 +1,4 @@
+import { DEFAULT_AVATAR, realPhoto } from "@/lib/format";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Star, X } from "lucide-react";
@@ -64,8 +65,8 @@ export function CollabPanel({ c, role, onClose, onChanged }: { c: Collab; role: 
             </button>
 
             <div className="mt-8">
-              {role === "brand" && c.influencer_avatar ? (
-                <img src={c.influencer_avatar} alt="" className="w-[72px] h-[72px] rounded-full object-cover bg-muted" />
+              {role === "brand" ? (
+                <img src={realPhoto(c.influencer_avatar) ?? DEFAULT_AVATAR} alt="" onError={(e) => { e.currentTarget.src = DEFAULT_AVATAR; }} className="w-[72px] h-[72px] rounded-full object-cover bg-muted" />
               ) : (
                 <span className="w-[72px] h-[72px] rounded-full bg-muted flex items-center justify-center text-2xl font-bold text-muted-foreground">
                   {name.replace("@", "")[0]?.toUpperCase()}
