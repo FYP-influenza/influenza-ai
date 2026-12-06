@@ -9,7 +9,7 @@ import { BrandSidebar } from "@/components/brand/BrandSidebar";
 import { NotificationBell } from "@/components/NotificationBell";
 import { InfluencerProfileModal } from "@/components/dashboard/InfluencerProfileModal";
 import { fetchCollabs, formatPKR, type Collab } from "@/lib/bookings";
-import { realPhoto } from "@/lib/format";
+import { realPhoto, DEFAULT_AVATAR } from "@/lib/format";
 
 type Match = { influencer_id: string; username: string; match_score: number };
 type Campaign = {
@@ -41,7 +41,7 @@ const compact = (n?: number | null) =>
 
 const cleanName = (n: string | null) => (n ?? "Untitled campaign").replace(/\s*\(eval test\)\s*$/i, "");
 
-/** Round photo with an initial when there is no picture. */
+/** Round photo, or the default creator picture when there is none. */
 const Avatar = ({ p, size = 44, ring = false }: { p?: Person | null; size?: number; ring?: boolean }) => {
   const [broken, setBroken] = useState(false);
   const label = (p?.instagram_handle || p?.name || "?").replace(/^@/, "");
@@ -50,9 +50,7 @@ const Avatar = ({ p, size = 44, ring = false }: { p?: Person | null; size?: numb
   return photo && !broken ? (
     <img src={photo} alt="" width={size} height={size} onError={() => setBroken(true)} className={cls} style={{ width: size, height: size }} />
   ) : (
-    <span className={`${cls} flex items-center justify-center text-xs font-bold text-muted-foreground`} style={{ width: size, height: size }}>
-      {label[0]?.toUpperCase()}
-    </span>
+    <img src={DEFAULT_AVATAR} alt={label} width={size} height={size} className={cls} style={{ width: size, height: size }} />
   );
 };
 

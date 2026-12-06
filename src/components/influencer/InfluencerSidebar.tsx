@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { realPhoto } from "@/lib/format";
+import { realPhoto, DEFAULT_AVATAR } from "@/lib/format";
 import { Calendar, Home, LogOut, Package, User } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
@@ -67,9 +67,7 @@ export const InfluencerSidebar = () => {
           {me?.avatar && !broken ? (
             <img src={me.avatar} alt="" onError={() => setBroken(true)} className="w-[34px] h-[34px] rounded-full object-cover bg-muted shrink-0" />
           ) : (
-            <span className="w-[34px] h-[34px] rounded-full bg-primary/15 text-primary flex items-center justify-center font-bold shrink-0">
-              {handle.replace("@", "")[0]?.toUpperCase() ?? "C"}
-            </span>
+            <img src={DEFAULT_AVATAR} alt="" className="w-[34px] h-[34px] rounded-full object-cover bg-muted shrink-0" />
           )}
           <div className="min-w-0 flex-1">
             <b className="block text-sm font-semibold truncate">{handle}</b>

@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { supabase } from "@/lib/supabase";
-import { formatFollowers, ranksOf, realPhoto } from "@/lib/format";
+import { formatFollowers, ranksOf, realPhoto, DEFAULT_AVATAR } from "@/lib/format";
 import { useUserIds } from "@/hooks/useUserIds";
 import { collabStatusLabel, type Collab, createBooking, fetchCollabs, formatDate, formatPKR, isOpenBooking, STAGES } from "@/lib/bookings";
 import { CollabPanel, stageOf } from "@/components/bookings/CollabPanel";
@@ -71,9 +71,7 @@ function Face({ src, name, size = 40 }: { src?: string | null; name: string; siz
   return photo && !broken ? (
     <img src={photo} alt="" onError={() => setBroken(true)} className="rounded-full object-cover bg-muted shrink-0 border-2 border-white" style={{ width: size, height: size }} />
   ) : (
-    <span className="rounded-full bg-muted shrink-0 border-2 border-white flex items-center justify-center text-xs font-bold text-muted-foreground" style={{ width: size, height: size }}>
-      {name.replace("@", "")[0]?.toUpperCase() ?? "?"}
-    </span>
+    <img src={DEFAULT_AVATAR} alt={name} className="rounded-full object-cover bg-muted shrink-0 border-2 border-white" style={{ width: size, height: size }} />
   );
 }
 
